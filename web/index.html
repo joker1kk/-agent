@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导师推荐工具</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script type="module" src="/static/app.js" defer></script>
+</head>
+<body>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+
+    <main class="page-shell">
+        <section class="hero">
+            <p class="eyebrow">本地网页版</p>
+            <h1>导师推荐工具</h1>
+            <p class="hero-copy">
+                这个页面会直接调用你本地的推荐程序。
+                填写学校、院系、研究方向和个人背景后，就可以在这里查看推荐结果。
+            </p>
+            <div class="hero-tags">
+                <span>本地运行</span>
+                <span>网页填写</span>
+                <span>结果可复制</span>
+            </div>
+        </section>
+
+        <div id="banner" class="banner hidden" role="alert"></div>
+
+        <section class="workspace">
+            <form id="recommend-form" class="panel form-panel">
+                <div class="panel-head">
+                    <div>
+                        <p class="panel-kicker">输入区</p>
+                        <h2>开始查询</h2>
+                    </div>
+                    <button type="button" id="fill-demo" class="ghost-button">示例内容</button>
+                </div>
+
+                <label class="field">
+                    <span>目标学校</span>
+                    <select id="school" name="school" required></select>
+                </label>
+
+                <label class="field">
+                    <span>目标院系</span>
+                    <select id="dept" name="dept" required></select>
+                </label>
+
+                <label class="field">
+                    <span>感兴趣方向</span>
+                    <input
+                        id="direction"
+                        name="direction"
+                        type="text"
+                        required
+                        placeholder="例如：大模型、多模态、Agent、RAG"
+                    >
+                </label>
+
+                <label class="field">
+                    <span>个人背景</span>
+                    <textarea
+                        id="student-profile"
+                        name="student_profile"
+                        rows="7"
+                        required
+                        placeholder="建议写学校、专业、排名、科研经历、论文、竞赛、编程能力、英语水平等。"
+                    ></textarea>
+                </label>
+
+                <div class="actions">
+                    <button id="submit-button" type="submit" class="primary-button">开始生成</button>
+                    <p id="status" class="status" aria-live="polite">正在加载配置...</p>
+                </div>
+            </form>
+
+            <aside class="panel info-panel">
+                <div class="panel-head">
+                    <div>
+                        <p class="panel-kicker">配置区</p>
+                        <h2>当前数据</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <p class="summary-label">已载入的学校 / 院系</p>
+                    <p id="config-total" class="summary-number">0</p>
+                    <p class="summary-help">数据来自 `schools.xlsx` 的 `Schools` 工作表。</p>
+                </div>
+
+                <div class="tips-card">
+                    <p class="tips-title">填写建议</p>
+                    <ul class="tips-list">
+                        <li>先选学校和院系，再填写方向，结果会更准确。</li>
+                        <li>个人背景尽量写具体一点，比如成绩、科研、竞赛和编程能力。</li>
+                        <li>生成过程可能需要一些时间，尤其是第一次查询时。</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="supported-title">可选学校</p>
+                    <div id="supported-list" class="supported-list"></div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="panel result-panel">
+            <div class="panel-head">
+                <div>
+                    <p class="panel-kicker">结果区</p>
+                    <h2>推荐内容</h2>
+                </div>
+                <button type="button" id="copy-button" class="ghost-button" disabled>复制内容</button>
+            </div>
+
+            <p id="result-meta" class="result-meta">提交后，这里会显示生成时间和耗时。</p>
+            <pre id="result-output" class="result-output">填写信息后开始查询。</pre>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+beautifulsoup4
+fastapi
+langchain
+langchain-openai
+openpyxl
+pydantic
+python-dotenv
+requests
+uvicorn
